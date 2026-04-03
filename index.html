@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoreboard App</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <div>
+            <h3>HOME</h3>
+            <div id="score-home-el" class="container-score">0</div>
+            <div class="container-btn">                    
+                <button id="btn-home-1" class="btn">+1</button>
+                <button id="btn-home-2" class="btn">+2</button>
+                <button id="btn-home-3" class="btn">+3</button>                    
+            </div>
+        </div>
+        <div>
+            <h3>GUEST</h3>
+            <div id="score-guest-el" class="container-score">0</div>
+            <div class="container-btn">                    
+                <button id="btn-guest-1" class="btn">+1</button>
+                <button id="btn-guest-2" class="btn">+2</button>
+                <button id="btn-guest-3" class="btn">+3</button>                    
+            </div>
+        </div>
+    </div>            
+    
+    <div class="container-game">            
+        <div class="timer">00:00</div>
+        <button id="btn-score-reset" class="btn">Reset Score</button>
+        <button id="btn-timer-reset" class="btn">Reset Timer</button>
+        <button id="btn-timer-start" class="btn">Start Timer</button>
+    </div>        
+    
+    <script type="module" src="index.js"></script>
+</body>
+</html>
