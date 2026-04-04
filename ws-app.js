@@ -53,7 +53,10 @@ export class WsApp extends WsBaseApp {
   setupEventListeners() {
     // Home score buttons
     Object.entries(this.elements.homeButtons).forEach(([value, button]) => {
-      button?.addEventListener('click', () => this.incrementHomeScore(parseInt(value)));
+      button?.addEventListener('click', () => {
+        console.log("Buton atikladi.")
+        this.incrementHomeScore(parseInt(value))
+      });
     });
 
     // Guest score buttons
@@ -71,6 +74,7 @@ export class WsApp extends WsBaseApp {
    * Business logic methods
    */
   incrementHomeScore(points) {
+    console.log("Fonskyondayim.")
     const newScore = this.getState('homeScore') + points;
     this.setState({ homeScore: newScore });
     this.updateUI();

@@ -5,17 +5,17 @@
 export class WsBaseApp {
   constructor(config = {}) {
     this.config = {
-      name: 'WsApp',
-      version: '1.0.0',
+      name: "WsApp",
+      version: "1.0.0",
       debug: false,
-      ...config
+      ...config,
     };
-    
+
     this.state = {};
     this.elements = {};
     this.eventListeners = [];
     this.timerIntervals = [];
-    
+
     this._bindAllMethods();
     this._initialize();
   }
@@ -26,8 +26,8 @@ export class WsBaseApp {
    */
   _bindAllMethods() {
     const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(this));
-    methods.forEach(method => {
-      if (method !== 'constructor' && typeof this[method] === 'function') {
+    methods.forEach((method) => {
+      if (method !== "constructor" && typeof this[method] === "function") {
         this[method] = this[method].bind(this);
       }
     });
@@ -43,7 +43,7 @@ export class WsBaseApp {
     this.cacheDomElements();
     this.setupEventListeners();
     this.onAfterInit();
-    this.log('Application initialized');
+    this.log("Application initialized");
   }
 
   /**
@@ -107,7 +107,7 @@ export class WsBaseApp {
   /**
    * State Management
    */
-  
+
   /**
    * Get current state value
    * @param {string} key - State key to retrieve
@@ -148,14 +148,14 @@ export class WsBaseApp {
    */
   addEventListener(element, event, handler) {
     if (!element) return;
-    
+
     const boundHandler = handler.bind(this);
     element.addEventListener(event, boundHandler);
-    
+
     this.eventListeners.push({
       element,
       event,
-      handler: boundHandler
+      handler: boundHandler,
     });
   }
 
@@ -179,14 +179,14 @@ export class WsBaseApp {
   clearInterval(id) {
     clearInterval(id);
     // ID'yi array'den de temizle
-    this.timerIntervals = this.timerIntervals.filter(i => i !== id);
+    this.timerIntervals = this.timerIntervals.filter((i) => i !== id);
   }
 
   /**
    * Clear all tracked intervals
    */
   clearAllIntervals() {
-    this.timerIntervals.forEach(id => clearInterval(id));
+    this.timerIntervals.forEach((id) => clearInterval(id));
     this.timerIntervals = [];
   }
 
@@ -199,9 +199,9 @@ export class WsBaseApp {
    * @param {string} message - Message to log
    * @param {string} level - Log level (info, warn, error)
    */
-  log(message, level = 'info') {
-    if (!this.config.debug && level === 'info') return;
-    
+  log(message, level = "info") {
+    if (!this.config.debug && level === "info") return;
+
     const prefix = `[${this.config.name} v${this.config.version}]`;
     const logMethod = console[level] || console.log;
     logMethod(`${prefix} ${message}`);
@@ -213,8 +213,10 @@ export class WsBaseApp {
    * @param {object} data - Optional event data
    */
   logEvent(event, data = null) {
-    this.log(`Event: ${event}${data ? ` - ${JSON.stringify(data)}` : ''}`);
+    this.log(`Event: ${event}${data ? ` - ${JSON.stringify(data)}` : ""}`);
   }
+
+  updateUI() {}
 
   /**
    * Clean up resources
@@ -225,11 +227,11 @@ export class WsBaseApp {
     this.eventListeners.forEach(({ element, event, handler }) => {
       element?.removeEventListener(event, handler);
     });
-    
+
     // Clear all intervals
     this.clearAllIntervals();
-    
-    this.log('Application destroyed');
+
+    this.log("Application destroyed");
   }
 }
 
