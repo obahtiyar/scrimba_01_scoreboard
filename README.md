@@ -28,3 +28,4 @@ WebApp WS
 WsPage Base
 WsPage gibi bir takim seyler yapilabilir.
 Fakat zaman kaybedmeyelim... 
+Yeni bir aciklama girdim.
